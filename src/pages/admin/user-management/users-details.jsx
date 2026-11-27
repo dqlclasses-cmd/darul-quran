@@ -501,8 +501,8 @@ const UsersDetails = () => {
                         <TableCell>
                           {enrollment.enrolledAt
                             ? new Date(
-                                enrollment.enrolledAt,
-                              ).toLocaleDateString()
+                              enrollment.enrolledAt,
+                            ).toLocaleDateString()
                             : "N/A"}
                         </TableCell>
                         <TableCell>
@@ -643,9 +643,8 @@ const UsersDetails = () => {
                         <TableCell>
                           <Button
                             radius="sm"
-                            onPress={() =>
-                              navigate(`/admin/courses-management`)
-                            }
+                            to={`/admin/courses-management/builder?tab=info&id=${course.id}`}
+                            as={Link}
                             className="bg-[#06574C] text-white"
                             startContent={<Eye size={18} color="white" />}
                           >
@@ -734,7 +733,7 @@ const UsersDetails = () => {
 
                         <TableCell >{student.courseName}</TableCell>
                         <TableCell >{student.type}</TableCell>
-                        <TableCell >{student.status}</TableCell> 
+                        <TableCell >{student.status}</TableCell>
 
                         <TableCell>
                           <Button
@@ -985,8 +984,8 @@ const UsersDetails = () => {
                           <p className="font-semibold">
                             {enrollmentDetails.enrolledAt
                               ? new Date(
-                                  enrollmentDetails.enrolledAt,
-                                ).toLocaleDateString()
+                                enrollmentDetails.enrolledAt,
+                              ).toLocaleDateString()
                               : "N/A"}
                           </p>
                         </div>
