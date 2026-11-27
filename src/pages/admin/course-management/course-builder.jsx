@@ -139,26 +139,6 @@ const CourseBuilder = () => {
   const currentTab = searchParams.get("tab");
   const courseId = searchParams.get("id");
 
-  // useEffect(() => {
-  //   const fetchTeachers = async () => {
-  //     try {
-  //       const response = await fetch(
-  //         import.meta.env.VITE_PUBLIC_SERVER_URL + "/api/user/getTeachers"
-  //       );
-  //       const data = await response.json();
-
-  //       if (data.success) {
-  //         setTeachers(data.user);
-  //         console.log("Teachers", data.user);
-  //       }
-  //     } catch (error) {
-  //       console.error("Failed to fetch teachers", error);
-  //     }
-  //   };
-
-  //   fetchTeachers();
-  // }, []);
-  const [teachers, setTeachers] = useState([]);
   const navigate = useNavigate();
   const [video, setVideo] = useState([]); //file objects with metadata
   const [videoUrl, setVideoUrl] = useState("");
@@ -168,7 +148,6 @@ const CourseBuilder = () => {
   const [files, setFiles] = useState([]);
   const [loadingAction, setLoadingAction] = useState(null);
   const [pendingAction, setPendingAction] = useState(null);
-  const [selectedStudents, setSelectedStudents] = useState([]);
   //query/fetch
   const {
     data = {},
@@ -735,7 +714,7 @@ const CourseBuilder = () => {
 
   return (
     <div className="h-full relative bg-linear-to-t from-[#F1C2AC]/50 to-[#95C4BE]/50 px-2 sm:px-3 w-full no-scrollbar top-0 bottom-0 overflow-auto">
-      {/* <FormOverlayLoader loading={isLoading || !!loadingAction} loadingText={loadingAction ? 'Saving...' : "Fetching Data..."} /> */}
+      <FormOverlayLoader loading={isLoading} loadingText="Loading course..." />
       <DashHeading
         title={"Course Builder"}
         desc={"Create a new course step by step"}
